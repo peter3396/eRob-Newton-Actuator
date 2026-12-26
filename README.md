@@ -19,6 +19,8 @@ python -m venv .venv
 
 The loaded bench makes a 2° move and returns. The arm check prints **PASS** after checking three postures, the response to a J2 torque pulse, an isolated J2 command, checkpoint recovery and reset. Both use Newton's own Featherstone solver to advance the physical output joints.
 
+For a short test that moves every joint, run `python check_wrist.py` in the activated environment. The [2.4 s reversal](ARM.md#exercise-all-six-axes) covers a 24° commanded sweep of J6 and checks the result against the standalone model.
+
 ## Reproduce both arm trajectories
 
 ```powershell

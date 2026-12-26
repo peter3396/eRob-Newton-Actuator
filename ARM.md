@@ -18,6 +18,21 @@ Motion here means the difference in continuous output angle expressed in counts.
 
 The check also compares the imported arm with the CAD calculations at three poses. The largest entrywise discrepancies were 1.54 × 10⁻⁶ kg·m² in inertia, 6.13 × 10⁻⁶ N·m in gravity plus velocity bias and 1.60 × 10⁻⁷ m in link origins. Repeating the hold after restoring the checkpoint reproduces the recorded arrays exactly. The six drives reset as a group. The last line starts with **PASS** when these checks succeed.
 
+## Exercise all six axes
+
+The two recorded drawing commands span less than 0.005° at J6. Run [check_wrist.py](check_wrist.py) to exercise larger wrist movements. It takes only the first Mecha target, generates 1,921 synchronous groups over 2.4 s and compares the two simulations. For each axis the local command is the initial angle plus `A sin³(2π n t / 2.4)`, rounded to encoder counts. The script checks the excursion of each individual output and the same integration limits as the recorded commands.
+
+| Axis | Signed A (°) | Cycles n | Simulated output span (°) |
+|---|---:|---:|---:|
+| J1 | 4 | 1 | 8.021 |
+| J2 | −5 | 1 | 10.055 |
+| J3 | 6 | 2 | 12.097 |
+| J4 | −8 | 1 | 16.045 |
+| J5 | 10 | 2 | 20.119 |
+| J6 | −12 | 2 | 24.140 |
+
+RMS differences from standalone replay were 0.09725 count for load position, 0.00871 A for current and 0.000835 mm for the 3D TCP. The maximum load encoder difference was 1 count. This synthetic test has no corresponding hardware recording.
+
 ## How a step works
 
 1. [arm.usda](assets/arm.usda) declares six `NewtonActuator` prims with `ZeroErrERobSixV4API`. The installed `newton.actuators` entry point lets Newton discover the package. Newton groups the drives into one stateful [ERobSixV4 control](src/zeroerr_erob_oem/six.py).

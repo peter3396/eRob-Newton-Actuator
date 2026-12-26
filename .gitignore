@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.nb[ci]
+.venv/
+venv/
+.cache/
+*.npy
+*.log
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+outputs/
+.DS_Store
+
+/mecha.npz
+/wave.npz

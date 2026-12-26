@@ -1,0 +1,66 @@
+#usda 1.0
+(
+    defaultPrim = "Rig"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Rig"
+{
+    float xformOp:rotateY = -90
+    uniform token[] xformOpOrder = ["xformOp:rotateY"]
+
+    def "Module" (
+        prepend references = @./erob110i_v6_brake_joint.usdc@
+        variants = {
+            string brake = "released"
+        }
+    )
+    {
+        over "joints"
+        {
+            over "revolute_joint"
+            {
+                float drive:angular:physics:damping = 0
+                float drive:angular:physics:stiffness = 0
+                float newton:armature = 0
+                float physxJoint:armature = 0
+            }
+        }
+    }
+
+    def PhysicsFixedJoint "Fix"
+    {
+        rel physics:body1 = </Rig/Module/housing>
+        quatf physics:localRot0 = (0.70710677, 0, -0.70710677, 0)
+    }
+
+    def Xform "Pendulum" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.40120897, 0, 0)
+        float3 physics:diagonalInertia = (0.4066339, 0.4066339, 0.4066339)
+        float physics:mass = 25.382
+        quatf physics:principalAxes = (1, 0, 0, 0)
+    }
+
+    def PhysicsFixedJoint "Clamp"
+    {
+        rel physics:body0 = </Rig/Module/output>
+        rel physics:body1 = </Rig/Pendulum>
+    }
+
+    def "Actuator" (
+        prepend references = @./erob110.usda@</ERob110V6>
+    )
+    {
+        float erob:axisInertia = 4.4930596
+        float erob:driveSign = 1
+        float erob:gravityCos = 0
+        float erob:gravitySin = 99.90002
+        float newton:maxEffort = 217
+        rel newton:targets = </Rig/Module/joints/revolute_joint>
+    }
+}
+

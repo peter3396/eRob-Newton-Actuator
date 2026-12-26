@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.usdc binary
+*.whl binary
+*.npz binary
+*.png binary

@@ -1,0 +1,239 @@
+#usda 1.0
+(
+    defaultPrim = "Arm"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Arm" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def Xform "Link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00409, -0.00002, 0.05908)
+        float3 physics:diagonalInertia = (0.00564646, 0.00863332, 0.010517936)
+        float physics:mass = 4.49
+        quatf physics:principalAxes = (0.0031328711, 0.40394488, -0.0016008316, 0.91477656)
+        quatf xformOp:orient = (0.93755805, 0, 0, 0.34782887)
+        double3 xformOp:translate = (-2.6323910116794456e-18, 1.221747467240073e-17, 0.038300000000000015)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def PhysicsRevoluteJoint "J1"
+    {
+        custom float newton:armature = 0
+        uniform token physics:axis = "Z"
+        rel physics:body1 = </Arm/Link1>
+        point3f physics:localPos0 = (-2.632391e-18, 1.2217475e-17, 0.0383)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (0.93755805, 0, 0, 0.34782887)
+    }
+
+    def NewtonActuator "Drive1" (
+        prepend apiSchemas = ["ZeroErrERobSixV4API"]
+        customData = {
+            dictionary newton = {
+                string requires = "zeroerr-erob-oem>=0.2.0"
+            }
+        }
+    )
+    {
+        custom float erob:axisNumber = 1
+        custom float erob:originCount = 59287
+        custom rel newton:targets = </Arm/J1>
+    }
+
+    def Xform "Link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.061243493, 0.0000010216269, 0.2125018)
+        float3 physics:diagonalInertia = (0.019633757, 0.4212222, 0.42306218)
+        float physics:mass = 10.509546
+        quatf physics:principalAxes = (0.49990153, 0.50009876, -0.49994433, 0.5000554)
+        quatf xformOp:orient = (0.8864301, 0.30537975, 0.1132942, 0.32886067)
+        double3 xformOp:translate = (0.04548180976038166, 0.03913316982970392, 0.11230000000000005)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def PhysicsRevoluteJoint "J2"
+    {
+        custom float newton:armature = 0
+        uniform token physics:axis = "X"
+        rel physics:body0 = </Arm/Link1>
+        rel physics:body1 = </Arm/Link2>
+        point3f physics:localPos0 = (0.06, -8.773105e-17, 0.074)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (0.9454669, 0.32571822, 0, 0)
+    }
+
+    def NewtonActuator "Drive2" (
+        prepend apiSchemas = ["ZeroErrERobSixV4API"]
+        customData = {
+            dictionary newton = {
+                string requires = "zeroerr-erob-oem>=0.2.0"
+            }
+        }
+    )
+    {
+        custom float erob:axisNumber = 2
+        custom float erob:originCount = 55368
+        custom rel newton:targets = </Arm/J2>
+    }
+
+    def Xform "Link3" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.054606456, -0.000008226611, 0.14053857)
+        float3 physics:diagonalInertia = (0.008924447, 0.16168672, 0.16224816)
+        float physics:mass = 5.361515
+        quatf physics:principalAxes = (-0.50037056, 0.4986682, 0.5013583, 0.49959907)
+        quatf xformOp:orient = (0.5558233, 0.75503343, 0.28011325, 0.20620738)
+        double3 xformOp:translate = (0.21620836950175457, -0.15929064671754628, 0.4471214909854185)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def PhysicsRevoluteJoint "J3"
+    {
+        custom float newton:armature = 0
+        uniform token physics:axis = "X"
+        rel physics:body0 = </Arm/Link2>
+        rel physics:body1 = </Arm/Link3>
+        point3f physics:localPos0 = (-3.400058e-16, -4.592531e-16, 0.425)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (0.8228191, 0.56830335, 0, 0)
+    }
+
+    def NewtonActuator "Drive3" (
+        prepend apiSchemas = ["ZeroErrERobSixV4API"]
+        customData = {
+            dictionary newton = {
+                string requires = "zeroerr-erob-oem>=0.2.0"
+            }
+        }
+    )
+    {
+        custom float erob:axisNumber = 3
+        custom float erob:originCount = 100873
+        custom rel newton:targets = </Arm/J3>
+    }
+
+    def Xform "Link4" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.04167, -1.5853647e-16, 0.00759)
+        float3 physics:diagonalInertia = (0.0006554863, 0.0010065413, 0.001214128)
+        float physics:mass = 1.24
+        quatf physics:principalAxes = (0.001548228, 0.9160789, -0.0008419582, 0.40099412)
+        quatf xformOp:orient = (0.6627272, 0.66318005, 0.24603614, 0.24586813)
+        double3 xformOp:translate = (0.4557830987444822, -0.45827721769375185, 0.3279932429324716)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def PhysicsRevoluteJoint "J4"
+    {
+        custom float newton:armature = 0
+        uniform token physics:axis = "X"
+        rel physics:body0 = </Arm/Link3>
+        rel physics:body1 = </Arm/Link4>
+        point3f physics:localPos0 = (-0.0134, -6.2004027e-15, 0.401)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (0.98870015, -0.14990672, -0, -0)
+    }
+
+    def NewtonActuator "Drive4" (
+        prepend apiSchemas = ["ZeroErrERobSixV4API"]
+        customData = {
+            dictionary newton = {
+                string requires = "zeroerr-erob-oem>=0.2.0"
+            }
+        }
+    )
+    {
+        custom float erob:axisNumber = 4
+        custom float erob:originCount = -25112
+        custom rel newton:targets = </Arm/J4>
+    }
+
+    def Xform "Link5" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00759, -3.4249023e-16, 0.04167)
+        float3 physics:diagonalInertia = (0.0006554863, 0.0010065413, 0.001214128)
+        float physics:mass = 1.24
+        quatf physics:principalAxes = (0.9313113, -0.0016901168, -0.36421996, -0.0004994081)
+        quatf xformOp:orient = (0.64247566, 0.29496914, 0.64291114, -0.29476002)
+        double3 xformOp:translate = (0.51600058426216, -0.4684680666730961, 0.3279611371964466)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def PhysicsRevoluteJoint "J5"
+    {
+        custom float newton:armature = 0
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </Arm/Link4>
+        rel physics:body1 = </Arm/Link5>
+        point3f physics:localPos0 = (0.039, -4.6644506e-16, 0.047)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (0.707111, -0, -0, -0.70710254)
+    }
+
+    def NewtonActuator "Drive5" (
+        prepend apiSchemas = ["ZeroErrERobSixV4API"]
+        customData = {
+            dictionary newton = {
+                string requires = "zeroerr-erob-oem>=0.2.0"
+            }
+        }
+    )
+    {
+        custom float erob:axisNumber = 5
+        custom float erob:originCount = -131071
+        custom rel newton:targets = </Arm/J5>
+    }
+
+    def Xform "Link6" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.009114973, 0.0001327049, 0.000012900573)
+        float3 physics:diagonalInertia = (0.000049472055, 0.00004951443, 0.00008633887)
+        float physics:mass = 0.08931166
+        quatf physics:principalAxes = (0.49986428, 0.49802378, 0.5019894, 0.5001146)
+        quatf xformOp:orient = (0.5863957, -0.39486948, 0.5864439, 0.39535016)
+        double3 xformOp:translate = (0.5414166256613874, -0.49800653159422914, 0.2809345072356938)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def PhysicsRevoluteJoint "J6"
+    {
+        custom float newton:armature = 0
+        uniform token physics:axis = "X"
+        rel physics:body0 = </Arm/Link5>
+        rel physics:body1 = </Arm/Link6>
+        point3f physics:localPos0 = (0.047, -6.683436e-16, 0.039)
+        point3f physics:localPos1 = (0, 0, 0)
+        quatf physics:localRot0 = (0.5207686, -0.8536979, -0, -0)
+    }
+
+    def NewtonActuator "Drive6" (
+        prepend apiSchemas = ["ZeroErrERobSixV4API"]
+        customData = {
+            dictionary newton = {
+                string requires = "zeroerr-erob-oem>=0.2.0"
+            }
+        }
+    )
+    {
+        custom float erob:axisNumber = 6
+        custom float erob:originCount = -170732
+        custom rel newton:targets = </Arm/J6>
+    }
+}
+

@@ -1,0 +1,33 @@
+ZeroErr eRob Digital Twin
+Copyright 2026 ZeroErr Control (https://www.zeroerr.cn/)
+
+This product includes software, physics modeling, model parameter sets,
+six-axis Newton examples, and standard-protocol communication tools developed
+by ZeroErr Control.
+
+Attribution & Redistribution Notice:
+- Any public redistribution, derivative work, publication, or integration
+  based on this repository must retain this NOTICE file and credit the source
+  as "ZeroErr Control — eRob Digital Twin".
+- Core joint digital twin modeling, parameter calibration, desktop tools, and
+  six-axis Newton trajectory examples are developed by ZeroErr R&D.
+- NVIDIA SimReady OpenUSD asset integration, Isaac Sim customer onboarding
+  documentation, and open-source repository maintenance are provided by the
+  ZeroErr Robotics Application Engineering team.
+
+Separate Assets & Third-Party Notices:
+- Public eRob110I V6 OpenUSD SimReady assets hosted on Hugging Face
+  (https://huggingface.co/datasets/zeroerr/simready-erob) are separately
+  licensed under CC BY 4.0.
+- Third-party Python packages and external hardware drivers (e.g., GCAN
+  Windows USB-CAN SDK DLLs and Npcap) are not redistributed in this
+  repository and remain subject to their respective original licenses; see
+  communication/ai_control_toolkit/THIRD_PARTY.md and
+  communication/vendor/README.md.
+
+Scope of the notice above
+The original ZeroErr notice applies to the eRob Digital Twin distribution.
+This integration includes a selected subset of that distribution. It also
+includes a separate Newton development wheel with its own license and
+notices, and the eRob110I V6 SimReady asset under CC BY 4.0. See README.md
+for the source revisions, credits, and modifications.

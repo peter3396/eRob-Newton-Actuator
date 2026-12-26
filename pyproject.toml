@@ -1,0 +1,16 @@
+[build-system]
+requires = ["uv_build>=0.11.0"]
+build-backend = "build_wheel"
+backend-path = ["."]
+
+[project]
+name = "zeroerr-erob-oem"
+version = "0.2.0"
+description = "eRob single-axis and coupled six-axis actuators for the Newton PR 6139 prototype"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = ["numpy", "numba", "scipy", "usd-core>=26.11,<26.12", "newton-usd-schemas>=0.9.0", "newton==1.10.0.dev0"]
+
+[project.entry-points."newton.actuators"]
+zeroerr_erob = "zeroerr_erob_oem:register"

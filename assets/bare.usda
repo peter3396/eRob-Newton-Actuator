@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    defaultPrim = "Rig"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Rig"
+{
+    float xformOp:rotateY = -90
+    uniform token[] xformOpOrder = ["xformOp:rotateY"]
+
+    def "Module" (
+        prepend references = @./erob110i_v6_brake_joint.usdc@
+        variants = {
+            string brake = "released"
+        }
+    )
+    {
+        over "joints"
+        {
+            over "revolute_joint"
+            {
+                float drive:angular:physics:damping = 0
+                float drive:angular:physics:stiffness = 0
+                float newton:armature = 0
+                float physxJoint:armature = 0
+            }
+        }
+    }
+
+    def PhysicsFixedJoint "Fix"
+    {
+        rel physics:body1 = </Rig/Module/housing>
+        quatf physics:localRot0 = (0.70710677, 0, -0.70710677, 0)
+    }
+
+    def "Actuator" (
+        prepend references = @./erob110.usda@</ERob110V6>
+    )
+    {
+        float erob:axisInertia = 0.00071728625
+        float erob:driveSign = 1
+        float erob:gravityCos = 0
+        float erob:gravitySin = 0
+        float newton:maxEffort = 217
+        rel newton:targets = </Rig/Module/joints/revolute_joint>
+    }
+}
+
